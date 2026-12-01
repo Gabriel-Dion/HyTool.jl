@@ -1,0 +1,23 @@
+name = "HyTool"
+uuid = "713ddffa-ebf9-4067-93de-a3051162a0f8"
+version = "0.1.0"
+authors = ["Gabriel Dion <gabriel.dion@polymtl.ca>"]
+
+[deps]
+Bessels = "0e736298-9ec6-45e8-9647-e4fc86a2fe38"
+LsqFit = "2fda8390-95c7-5789-9bda-21331edee243"
+SpecialFunctions = "276daf66-3868-5448-9aa4-cd146d93841b"
+Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
+
+[compat]
+Bessels = "0.2"
+LsqFit = "0.16"
+SpecialFunctions = "2"
+julia = "1.10"
+
+[extras]
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Random", "Test"]

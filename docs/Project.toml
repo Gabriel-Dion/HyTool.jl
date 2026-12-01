@@ -1,0 +1,6 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+HyTool = "713ddffa-ebf9-4067-93de-a3051162a0f8"
+
+[sources]
+HyTool = {path = ".."}
