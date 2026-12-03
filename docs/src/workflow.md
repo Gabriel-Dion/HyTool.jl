@@ -121,9 +121,11 @@ s_model = eden_hazel(t, t_end, Q, f.a, f.A)
 
 ## Example on field data
 
-Two scripts in `script/` (run from the package root with `julia --project=script script/<name>.jl`):
+Two scripts in `script/` (run from the package root with `julia --project=script script/<name>.jl`,
+Julia 1.11 or later):
 
 - `models.jl`: one call per model for a pumping rate of 1 L/min, with a short description of each,
   and a log-log plot of every drawdown and derivative against Theis.
-- `pumping_test.jl`: a 3-day constant-rate test (`dev/data/data_pumping_test.csv`): load the CSV,
-  diagnostic plot, fit of every model, table sorted by RMSE and a grid of fitted curves.
+- `pumping_test_interpretation.jl`: the constant-rate test of hytool's Theis demo (Fetter, 2001,
+  observation well at 250 m, `script/data/fetter_2001_theis.csv`): load the CSV, diagnostic plot,
+  fit of the observation-well models, table sorted by RMSE and a grid of fitted curves.

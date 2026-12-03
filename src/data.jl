@@ -1,11 +1,14 @@
 """
     clean_data(t, s)
 
-Keep the points with `t > 0` and finite `s > 0`, dropping repeated times (first one kept).
+Sort the data by time, replace `t = 0` by `1e-5` (so that it can be shown on a log axis), and keep
+the points with `t > 0` and finite `s > 0`, dropping repeated times (first one kept).
 """
 function clean_data(t, s)
-    keep = findall(i -> t[i] > 0 && isfinite(s[i]) && s[i] > 0, eachindex(t))
-    tc, sc = float.(t[keep]), float.(s[keep])
+    tz = [ti == 0 ? 1e-5 : float(ti) for ti in t]
+    keep = findall(i -> tz[i] > 0 && isfinite(s[i]) && s[i] > 0, eachindex(tz))
+    keep = keep[sortperm(tz[keep])]           # stable: the first of repeated times stays first
+    tc, sc = tz[keep], float.(s[keep])
     first_of_each = unique(i -> tc[i], eachindex(tc))
     return tc[first_of_each], sc[first_of_each]
 end

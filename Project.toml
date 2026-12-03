@@ -13,7 +13,8 @@ Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
 Bessels = "0.2"
 LsqFit = "0.16"
 SpecialFunctions = "2"
-julia = "1.10"
+Statistics = "1"
+julia = "1.11"
 
 [extras]
 Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"

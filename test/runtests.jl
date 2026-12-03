@@ -165,6 +165,11 @@ using SpecialFunctions: besselk, expint
         @test all(isfinite, sc)
         @test length(unique(tc)) == length(tc)
 
+        # unsorted data is sorted, t = 0 becomes 1e-5, the first of repeated times is kept
+        tc, sc = clean_data([3.0, 0.0, 1.0, 3.0], [0.3, 0.05, 0.1, 0.4])
+        @test tc == [1e-5, 1.0, 3.0]
+        @test sc == [0.05, 0.1, 0.3]
+
         x = collect(1.0:10.0)
         y = 2 .* x
         xs, ys = select_data(x, y, 3.0, 7.0)

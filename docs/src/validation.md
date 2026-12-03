@@ -1,18 +1,8 @@
 # Validation against hytool
 
 Every forward model in HyTool.jl is checked against the original MATLAB toolbox, run on the same
-parameters and the same time grid. Two checks exist:
-
-- `dev/validate_models.jl` (pass/fail with tolerances, 25 checks). See `dev/README.md`.
-- `dev/matlab/compare_models.m` + `dev/compare_models.jl`: the figures, timings and error table
-  below.
-
-To regenerate (from the package root):
-
-```
-matlab -batch "run('dev/matlab/compare_models.m')"
-julia --project=dev dev/compare_models.jl
-```
+parameters and the same time grid. The figures, timings and error table below come from that
+comparison.
 
 ## Forward models, both implementations
 
@@ -65,7 +55,7 @@ How to read this table:
   Stehfest's numerical precision. The largest differences, up to 2e-3 relative, are for `pca`,
   `pcb` and `aga` (`aga` uses the de Hoog inversion). These are still the same physics, but they are
   the least precise matches. `jcb` (Cooper-Jacob, not part of HyTool.jl; its straight line is computed
-  in the dev script) differs by about 2e-7 because hytool rounds `4e^{-γ}` to `2.2458394`.
+  for this comparison only) differs by about 2e-7 because hytool rounds `4e^{-γ}` to `2.2458394`.
 - **Speed.** Closed-form models are 4 to 250 times faster in Julia, Laplace-inverted models 5 to 15
   times. Each Stehfest evaluation calls the modified Bessel function K 12 times per time point; it
   accounted for about 80% of the run time with SpecialFunctions.jl (a wrapper around the Fortran AMOS
@@ -78,8 +68,8 @@ How to read this table:
 
 ## Fits against hytool
 
-`dev/matlab/compare_fits.m` and `dev/compare_fits.jl` run hytool's own demo interpretations (`ths_dmo`,
-`thn_dmo`, `thc_dmo`, `tmr_dmo`) in both languages, from the same starting point. The fitted
+hytool's own demo interpretations (`ths_dmo`, `thn_dmo`, `thc_dmo`, `tmr_dmo`) are run in both
+languages, from the same starting point. The fitted
 parameters agree to better than 1e-5; Julia (LsqFit) is 30-60x faster than MATLAB (`nlinfit`).
 
 | Model | T Julia / MATLAB [m²/s] | S Julia / MATLAB | ri Julia / MATLAB [m] | Max rel. diff. | MATLAB fit [ms] | Julia fit [ms] | Speed-up | RMSE Julia / MATLAB [m] | Guess rel. diff. |

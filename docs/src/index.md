@@ -11,12 +11,16 @@ Renard ([Renard, 2017](https://doi.org/10.21105/joss.00441)). The differences ar
 
 ## Installation
 
-The package is not registered. From a local clone:
+HyTool.jl requires Julia 1.11 or later. It is not in the General registry, so install it from
+GitHub by its URL. In the Julia REPL, press `]` to enter the package mode, then:
 
-```julia
-using Pkg
-Pkg.develop(path="path/to/hytool.jl")
 ```
+pkg> add https://github.com/Gabriel-Dion/HyTool.jl
+```
+
+To install a given version (a git tag), append it after `#`, e.g.
+`pkg> add https://github.com/Gabriel-Dion/HyTool.jl#v0.1.0`. To modify the code, clone the
+repository and run `Pkg.develop(path="path/to/HyTool.jl")` instead.
 
 ## Example
 
